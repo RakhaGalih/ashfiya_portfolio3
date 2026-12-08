@@ -9,15 +9,13 @@
   }
 }
 
-@keyframes preloaderClip {
+@keyframes preloaderReveal {
   from {
     opacity: 0;
-    clip-path: inset(0 0 100% 0);
     transform: translateY(18px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0% 0);
     transform: translateY(0);
   }
 }
@@ -59,11 +57,18 @@
 
 .scriptMark {
   font-family: var(--font-script);
+  font-weight: 400;
   font-size: clamp(3rem, 8vw, 5.6rem);
-  line-height: 1;
+  line-height: 1.25;
+  padding: 0.1em 0.15em;
   color: var(--cream);
   margin: 0;
-  animation: preloaderClip 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.scriptMarkReady {
+  animation: preloaderReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .counter {
@@ -108,31 +113,7 @@
 }
 
 @media (max-width: 768px) {
-  @keyframes preloaderFade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes preloaderClip {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    transform: translateY(0);
-  }
-}
-
-.curtain {
+  .curtain {
     padding: 20px;
   }
 }

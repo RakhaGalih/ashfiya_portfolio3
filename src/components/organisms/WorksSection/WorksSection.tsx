@@ -93,7 +93,6 @@ const OTHER_PROJECTS: EditorialProjectCard[] = [
     subtitle: "End-to-End Performance Evaluation Dashboard Managed Every 3 Months",
     imageSrc: ASSETS.kpi.src,
     imagePosition: "center top",
-    wide: true,
   },
 ];
 
@@ -600,18 +599,14 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
               return (
                 <div
                   key={proj.id}
-                  className={`reveal-stagger ${
-                    proj.wide ? styles.projectCardWideWrap : ""
-                  }`}
+                  className={`reveal-stagger ${styles.projectCardItem}`}
                   style={{ ["--reveal-delay" as string]: `${idx * 90}ms` }}
                 >
                   <div
                     role="button"
                     tabIndex={0}
                     data-cursor="OPEN"
-                    className={`${styles.projectCard} ${
-                      proj.wide ? styles.projectCardWide : ""
-                    }`}
+                    className={styles.projectCard}
                     onClick={() => matchedCase && onSelectCase(matchedCase)}
                     onKeyDown={(e) => {
                       if ((e.key === "Enter" || e.key === " ") && matchedCase) {

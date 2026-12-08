@@ -31,25 +31,6 @@ function LinkedInLogo() {
   );
 }
 
-function HireMeStar() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
-    </svg>
-  );
-}
-
-const HIRE_ME_TOKENS = Array.from({ length: 16 }, (_, idx) => idx);
-
 export function FooterSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -91,32 +72,6 @@ export function FooterSection() {
         color: "var(--cream)",
       }}
     >
-      {/* HIRE ME MARQUEE RIBBON */}
-      <div
-        className={styles.hireMarquee}
-        data-cursor="HIRE ME"
-        role="button"
-        tabIndex={0}
-        onClick={() => setEnvelopeOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setEnvelopeOpen(true);
-          }
-        }}
-      >
-        <div className={styles.hireMarqueeTrack}>
-          {HIRE_ME_TOKENS.map((idx) => (
-            <span key={idx} className={styles.hireMarqueeItem}>
-              <span>HIRE ME</span>
-              <span className={styles.hireMarqueeStar}>
-                <HireMeStar />
-              </span>
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div
         style={{
           padding: isMobile ? "72px 20px 34px" : "116px 36px 48px",
@@ -149,12 +104,19 @@ export function FooterSection() {
         <Spacer height={isMobile ? 36 : 56} />
 
         <Grid columns={isMobile ? 1 : 2} gap={isMobile ? 36 : 64} scrollDirection="none">
-          {/* Left Column + Social Logos */}
+          {/* Left Column + Social Logos + Aligned CV Button */}
           <div
             className="reveal-left"
-            style={{ ["--reveal-delay" as string]: "80ms" }}
+            style={{
+              ["--reveal-delay" as string]: "80ms",
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              gap: 28,
+            }}
           >
-            <VerticalLayout gap={20} justify="center">
+            <VerticalLayout gap={20} justify="flex-start">
               <div
                 className="reveal-stagger"
                 style={{ ["--reveal-delay" as string]: "100ms" }}
@@ -167,7 +129,8 @@ export function FooterSection() {
                   letterSpacing="0.01em"
                   style={{ lineHeight: "1.04", textTransform: "uppercase" }}
                 >
-                  Got a story{" "}
+                  Got a story
+                  <br />
                   <span style={{ color: "#e6c38d" }}>
                     worth telling?
                   </span>
@@ -220,32 +183,22 @@ export function FooterSection() {
                   </a>
                 </HorizontalLayout>
               </div>
-
-              <div
-                className="reveal-stagger"
-                style={{ ["--reveal-delay" as string]: "290ms" }}
-              >
-                <a
-                  href={CONTACT_INFO.cvUrl}
-                  download="CV-Dilla-Agustin-Nurul-Ashfiya.pdf"
-                  className={styles.cvDownloadBtn}
-                  data-cursor="CV"
-                >
-                  <Icon icon="download" size={16} color="primary_dark" />
-                  <span>Download CV</span>
-                </a>
-              </div>
-
-              <div
-                className="reveal-stagger"
-                style={{ ["--reveal-delay" as string]: "320ms" }}
-              >
-                <Spacer height={4} />
-                <Text size="h2" fontFamily="script" color="gold">
-                  {PROFILE.motto}
-                </Text>
-              </div>
             </VerticalLayout>
+
+            <div
+              className="reveal-stagger"
+              style={{ ["--reveal-delay" as string]: "290ms" }}
+            >
+              <a
+                href={CONTACT_INFO.cvUrl}
+                download="CV-Dilla-Agustin-Nurul-Ashfiya.pdf"
+                className={styles.cvDownloadBtn}
+                data-cursor="CV"
+              >
+                <Icon icon="download" size={16} color="primary_dark" />
+                <span>Download CV</span>
+              </a>
+            </div>
           </div>
 
           {/* Right Column: 3D Flip Envelope */}
@@ -404,20 +357,15 @@ export function FooterSection() {
 
         <Spacer height={56} />
 
-        <HorizontalLayout
-          justify="space-between"
-          align="center"
-          wrap
-          gap={12}
-          mainAxisSize="max"
-        >
+        <div className={styles.footerBottom}>
           <Text size="caption" color="neutral_400">
             © 2026 {PROFILE.fullName}
           </Text>
-          <Text size="caption" fontFamily="sans" color="gold">
-            “{PROFILE.motto}”
+
+          <Text size="h2" fontFamily="script" color="gold">
+            {PROFILE.motto}
           </Text>
-        </HorizontalLayout>
+        </div>
         </div>
       </div>
     </footer>

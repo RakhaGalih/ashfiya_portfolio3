@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ASSETS, PROFILE } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { ClickableText } from "../../atoms/controls/ClickableText/ClickableText";
-import { Icon } from "../../atoms/display/Icon/Icon";
 import { Image } from "../../atoms/display/Image/Image";
 import { Text } from "../../atoms/display/Text/Text";
 import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/HorizontalLayout";
@@ -21,6 +20,7 @@ const ROTATING_ROLES = ["Copywriter", "Storyteller", "Researcher"];
 
 const MARQUEE_TOKENS = [
   "Cum Laude Graduate",
+  "Best Intern",
   "Copywriting",
   "Data Storytelling",
   "Consumer Research",
@@ -34,16 +34,18 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [roleIndex, setRoleIndex] = useState(0);
+  const [rolePaused, setRolePaused] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [navScrolled, setNavScrolled] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    if (rolePaused) return;
     const interval = window.setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROTATING_ROLES.length);
     }, 2600);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [rolePaused]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,7 +74,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (isMobile) return;
+    if (isMobile || rolePaused) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -160,22 +162,6 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
 
         {/* EDITORIAL MAGAZINE COVER STAGE */}
         <div className={styles.coverStage}>
-          <HorizontalLayout
-            justify="center"
-            align="center"
-            mainAxisSize="max"
-            style={{ maxWidth: 940, marginBottom: 18 }}
-          >
-            <Text
-              size="overline"
-              color="neutral_300"
-              letterSpacing="0.18em"
-              style={{ textTransform: "uppercase" }}
-            >
-              {PROFILE.fullName}
-            </Text>
-          </HorizontalLayout>
-
           <Stack
             style={{
               width: "100%",
@@ -184,7 +170,14 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
               alignItems: "center",
             }}
           >
-            <div style={{ position: "relative", zIndex: 4, width: "100%" }}>
+            <div
+              style={{
+                position: "relative",
+                zIndex: 4,
+                width: "100%",
+                pointerEvents: "none",
+              }}
+            >
               <h1
                 className={`${styles.scriptTitle} ${
                   revealed ? styles.scriptTitleVisible : ""
@@ -200,38 +193,6 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                 transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.45}px, 0)`,
               }}
             >
-              {/* Rotating Circular Magazine Stamp (Lower Right) */}
-              <div
-                className={styles.circularSeal}
-                data-cursor="SCROLL"
-                onClick={() => scrollToSection("#works")}
-                style={{
-                  transform: `translate3d(${tilt.x * 0.8}px, ${tilt.y * 0.8}px, 0)`,
-                }}
-              >
-                <svg viewBox="0 0 140 140" className={styles.circularSvg}>
-                  <defs>
-                    <path
-                      id="sealCircle"
-                      d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
-                    />
-                  </defs>
-                  <text
-                    fill="#c99b56"
-                    fontSize="10.5"
-                    fontWeight="600"
-                    letterSpacing="3.1"
-                  >
-                    <textPath href="#sealCircle">
-                      • COPYWRITER • RESEARCH • STORYTELLING
-                    </textPath>
-                  </text>
-                </svg>
-                <div className={styles.circularSealCenter}>
-                  <Icon icon="ArrowDown" size={20} color="cream" />
-                </div>
-              </div>
-
               {/* Portrait Arch Frame */}
               <div
                 className={`${styles.portraitArch} ${
@@ -250,11 +211,34 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                   />
                 </div>
                 <div className={styles.portraitVignette} />
+                <div
+                  className={`${styles.fullNameBottom} ${
+                    revealed ? styles.fullNameBottomVisible : ""
+                  }`}
+                >
+                  <Text
+                    size="overline"
+                    color="neutral_200"
+                    letterSpacing="0.18em"
+                    align="center"
+                    style={{ textTransform: "uppercase" }}
+                  >
+                    {PROFILE.fullName}
+                  </Text>
+                </div>
               </div>
 
               {/* Rotating Role Subtitle beside Portrait (under "Portfolio") */}
-              <div className={styles.roleSide} aria-live="polite">
-                <span className={styles.rolePrefix}>A</span>
+              <div
+                className={styles.roleSide}
+                aria-live="polite"
+                onMouseEnter={() => {
+                  setRolePaused(true);
+                  setTilt({ x: 0, y: 0 });
+                }}
+                onMouseLeave={() => setRolePaused(false)}
+              >
+                <span className={styles.rolePrefix}>a</span>
                 <span
                   key={ROTATING_ROLES[roleIndex]}
                   className={styles.roleWord}
@@ -268,7 +252,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
       </div>
 
       {/* KINETIC MARQUEE RIBBON — Continuously Moving */}
-      <div className={styles.marqueeStrip} data-cursor="EXPLORE">
+      <div className={styles.marqueeStrip}>
         <div className={styles.marqueeTrack}>
           {[
             ...MARQUEE_TOKENS,

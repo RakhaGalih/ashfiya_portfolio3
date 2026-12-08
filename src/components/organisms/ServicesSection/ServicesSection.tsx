@@ -170,7 +170,6 @@ export function ServicesSection() {
                 <div
                   role="button"
                   tabIndex={0}
-                  data-cursor="SELECT"
                   className={`${styles.serviceCard} ${
                     isActive ? styles.serviceCardActive : ""
                   }`}

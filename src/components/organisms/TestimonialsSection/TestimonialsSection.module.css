@@ -1,35 +1,105 @@
-.cardPerspective {
-  perspective: 1400px;
+@keyframes cardShuffleOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translate3d(54px, -16px, 0) rotate(5deg) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 18px, 0) rotate(3deg) scale(0.92);
+  }
 }
 
-.cardFlipper {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1);
-  cursor: pointer;
+@keyframes cardShuffleIn {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(-24px, 18px, 0) rotate(-3deg) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(4px, -3px, 0) rotate(0.6deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
 }
 
-.cardFlipper:hover {
-  transform: translateY(-4px) rotateX(2deg);
+.deckContainer {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 14px;
+  padding-right: 14px;
+  box-sizing: border-box;
 }
 
-.cardFlipperFlipped {
-  transform: rotateY(180deg);
+.deckBackCardOne,
+.deckBackCardTwo {
+  position: absolute;
+  inset: 0 14px 14px 0;
+  border-radius: 8px;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cardFlipperFlipped:hover {
-  transform: rotateY(180deg) translateY(-4px) rotateX(2deg);
+.deckBackCardOne {
+  background-color: #f2ebe0;
+  border: 1.5px solid rgba(74, 0, 13, 0.45);
+  transform: translate(10px, 10px) rotate(1.6deg);
+  z-index: 1;
+}
+
+.deckBackCardTwo {
+  background-color: #e4d9cf;
+  border: 1.5px solid rgba(74, 0, 13, 0.25);
+  transform: translate(18px, 18px) rotate(3deg);
+  z-index: 0;
+}
+
+.deckContainer:hover .deckBackCardOne {
+  transform: translate(14px, 12px) rotate(2.4deg);
+}
+
+.deckContainer:hover .deckBackCardTwo {
+  transform: translate(22px, 20px) rotate(3.8deg);
 }
 
 .cardFace {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  z-index: 3;
   border-radius: 8px;
   padding: 34px 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardFace:hover {
+  transform: translateY(-3px);
+}
+
+.cardShuffleOut {
+  position: absolute;
+  inset: 0 14px 14px 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: cardShuffleOut 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cardShuffleIn {
+  z-index: 3;
+  animation: cardShuffleIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cardFront {
@@ -37,15 +107,17 @@
   color: #1d1012;
   border: 1.5px solid #4a000d;
   box-shadow: 10px 14px 0px #4a000d;
-  transform: rotateY(0deg);
 }
 
-.cardBack {
+.kpiTag {
+  padding: 6px 14px;
+  border-radius: 999px;
   background-color: #4a000d;
   color: #faf6f0;
-  border: 1.5px solid rgba(201, 155, 86, 0.65);
-  box-shadow: 10px 14px 0px #c99b56;
-  transform: rotateY(180deg);
+  border: 1px solid #c99b56;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .pillBtn {

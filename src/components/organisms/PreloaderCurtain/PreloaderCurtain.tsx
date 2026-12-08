@@ -14,6 +14,32 @@ export function PreloaderCurtain({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [gone, setGone] = useState(false);
+  const [fontReady, setFontReady] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      if (active) setFontReady(true);
+    }, 500);
+
+    if (document.fonts?.load) {
+      document.fonts
+        .load('400 48px "Great Vibes"')
+        .then(() => {
+          if (active) setFontReady(true);
+        })
+        .catch(() => {
+          if (active) setFontReady(true);
+        });
+    } else {
+      setFontReady(true);
+    }
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, []);
 
   useEffect(() => {
     const start = performance.now();
@@ -73,7 +99,13 @@ export function PreloaderCurtain({ onComplete }: { onComplete: () => void }) {
 
       <div className={styles.centerStage}>
         <span className={styles.kicker}>{PHRASES[phraseIndex]}</span>
-        <h2 className={styles.scriptMark}>{PROFILE.brandTitle}</h2>
+        <h2
+          className={`${styles.scriptMark} ${
+            fontReady ? styles.scriptMarkReady : ""
+          }`}
+        >
+          {PROFILE.brandTitle}
+        </h2>
         <div className={styles.progressTrack}>
           <div
             className={styles.progressFill}

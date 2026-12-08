@@ -75,19 +75,47 @@ export function TestimonialsSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [flippedToContext, setFlippedToContext] = useState(false);
+  const [prevIdx, setPrevIdx] = useState<number | null>(null);
+  const [timerPaused, setTimerPaused] = useState(false);
+  const [shuffleKey, setShuffleKey] = useState(0);
 
   const active = TESTIMONIALS[selectedIdx];
-  const typedQuote = useTypewriter(
-    active.quote,
-    isVisible && !flippedToContext,
-    16
-  );
-  const typedContext = useTypewriter(
-    active.contextText,
-    isVisible && flippedToContext,
-    16
-  );
+  const previous = prevIdx !== null ? TESTIMONIALS[prevIdx] : null;
+  const typedQuote = useTypewriter(active.quote, isVisible, 16);
+
+  const triggerShuffleTo = (nextIdx: number) => {
+    setPrevIdx(selectedIdx);
+    setSelectedIdx(nextIdx);
+    setShuffleKey((k) => k + 1);
+  };
+
+  useEffect(() => {
+    if (!isVisible || timerPaused) return;
+    const timer = window.setInterval(() => {
+      setPrevIdx(selectedIdx);
+      setSelectedIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+      setShuffleKey((k) => k + 1);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [isVisible, timerPaused, selectedIdx]);
+
+  useEffect(() => {
+    if (prevIdx === null) return;
+    const cleanup = window.setTimeout(() => setPrevIdx(null), 960);
+    return () => window.clearTimeout(cleanup);
+  }, [prevIdx, shuffleKey]);
+
+  const handleSelectTestimonial = (idx: number) => {
+    setTimerPaused(true);
+    if (idx !== selectedIdx) {
+      triggerShuffleTo(idx);
+    }
+  };
+
+  const handleShuffleNext = () => {
+    setTimerPaused(true);
+    triggerShuffleTo((selectedIdx + 1) % TESTIMONIALS.length);
+  };
 
   return (
     <section
@@ -97,6 +125,7 @@ export function TestimonialsSection() {
         backgroundColor: "var(--cream)",
         padding: isMobile ? "84px 20px" : "136px 36px",
         color: "var(--dark)",
+        overflow: "hidden",
       }}
     >
       <div
@@ -128,14 +157,14 @@ export function TestimonialsSection() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "0.9fr 1.1fr",
+            gridTemplateColumns: isMobile ? "1fr" : "minmax(0, 0.9fr) minmax(0, 1.1fr)",
             gap: isMobile ? 32 : 64,
             alignItems: "center",
           }}
         >
           <div
             className="reveal-left"
-            style={{ ["--reveal-delay" as string]: "80ms" }}
+            style={{ ["--reveal-delay" as string]: "80ms", minWidth: 0 }}
           >
             <VerticalLayout gap={20}>
               <Text
@@ -146,7 +175,8 @@ export function TestimonialsSection() {
                 letterSpacing="0.02em"
                 style={{ textTransform: "uppercase" }}
               >
-                Words that{" "}
+                Words that
+                <br />
                 <span style={{ color: "#4a000d" }}>stay with them.</span>
               </Text>
 
@@ -161,10 +191,7 @@ export function TestimonialsSection() {
                       className={`${styles.pillBtn} ${
                         isSelected ? styles.pillBtnActive : ""
                       }`}
-                      onClick={() => {
-                        setSelectedIdx(idx);
-                        setFlippedToContext(false);
-                      }}
+                      onClick={() => handleSelectTestimonial(idx)}
                     >
                       {item.label}
                     </button>
@@ -174,20 +201,20 @@ export function TestimonialsSection() {
             </VerticalLayout>
           </div>
 
-          {/* 3D Flip Card with Typewriter Effect */}
+          {/* Stacked Shuffle Card Deck with Typewriter Effect */}
           <div
-            className={`reveal-right ${styles.cardPerspective}`}
+            className={`reveal-right ${styles.deckContainer}`}
             style={{ ["--reveal-delay" as string]: "200ms" }}
           >
-            <div
-              data-cursor="FLIP"
-              onClick={() => setFlippedToContext((prev) => !prev)}
-              className={`${styles.cardFlipper} ${
-                flippedToContext ? styles.cardFlipperFlipped : ""
-              }`}
-            >
-              {/* FRONT FACE: TESTIMONIAL QUOTE */}
-              <div className={`${styles.cardFace} ${styles.cardFront}`}>
+            <div className={styles.deckBackCardTwo} aria-hidden="true" />
+            <div className={styles.deckBackCardOne} aria-hidden="true" />
+
+            {previous && (
+              <div
+                key={`out-${shuffleKey}`}
+                className={`${styles.cardFace} ${styles.cardFront} ${styles.cardShuffleOut}`}
+                aria-hidden="true"
+              >
                 <HorizontalLayout
                   justify="space-between"
                   align="center"
@@ -201,19 +228,9 @@ export function TestimonialsSection() {
                     letterSpacing="0.2em"
                     style={{ textTransform: "uppercase" }}
                   >
-                    {active.roleLabel}
+                    {previous.roleLabel}
                   </Text>
-
-                  <button
-                    type="button"
-                    className={styles.flipToggleBtn}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setFlippedToContext(true);
-                    }}
-                  >
-                    Flip Card · See Context ↺
-                  </button>
+                  <span className={styles.kpiTag}>{previous.kpi}</span>
                 </HorizontalLayout>
 
                 <Spacer height={22} />
@@ -225,8 +242,7 @@ export function TestimonialsSection() {
                   color="dark"
                   style={{ lineHeight: "1.45", minHeight: isMobile ? 104 : 112 }}
                 >
-                  {typedQuote}
-                  <span className={styles.typeCaret}>|</span>
+                  {previous.quote}
                 </Text>
 
                 <Spacer height={24} />
@@ -239,74 +255,76 @@ export function TestimonialsSection() {
                   mainAxisSize="max"
                 >
                   <Text size="caption" weight="semibold" color="primary">
-                    — {active.author}
-                  </Text>
-                  <Text size="caption" fontFamily="sans" color="neutral_600">
-                    Click card to flip ↻
+                    — {previous.author}
                   </Text>
                 </HorizontalLayout>
               </div>
+            )}
 
-              {/* BACK FACE: COLLABORATION CONTEXT */}
-              <div className={`${styles.cardFace} ${styles.cardBack}`}>
-                <HorizontalLayout
-                  justify="space-between"
-                  align="center"
-                  mainAxisSize="max"
-                  gap={12}
-                  wrap
-                >
-                  <Text
-                    size="overline"
-                    color="gold"
-                    letterSpacing="0.2em"
-                    style={{ textTransform: "uppercase" }}
-                  >
-                    {active.contextLabel}
-                  </Text>
-
-                  <button
-                    type="button"
-                    className={styles.flipToggleBtn}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setFlippedToContext(false);
-                    }}
-                  >
-                    Flip Card · See Quote ↻
-                  </button>
-                </HorizontalLayout>
-
-                <Spacer height={22} />
-
+            <div
+              key={`in-${shuffleKey}`}
+              data-cursor="NEXT"
+              role="button"
+              tabIndex={0}
+              onClick={handleShuffleNext}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleShuffleNext();
+                }
+              }}
+              className={`${styles.cardFace} ${styles.cardFront} ${
+                shuffleKey > 0 ? styles.cardShuffleIn : ""
+              }`}
+            >
+              <HorizontalLayout
+                justify="space-between"
+                align="center"
+                mainAxisSize="max"
+                gap={12}
+                wrap
+              >
                 <Text
-                  size="h3"
-                  fontFamily="sans"
-                  weight="medium"
-                  color="cream"
-                  style={{ lineHeight: "1.45", minHeight: isMobile ? 104 : 112 }}
+                  size="overline"
+                  color="primary"
+                  letterSpacing="0.2em"
+                  style={{ textTransform: "uppercase" }}
                 >
-                  {typedContext}
-                  <span className={styles.typeCaretGold}>|</span>
+                  {active.roleLabel}
                 </Text>
 
-                <Spacer height={24} />
+                <span className={styles.kpiTag}>{active.kpi}</span>
+              </HorizontalLayout>
 
-                <HorizontalLayout
-                  justify="space-between"
-                  align="center"
-                  wrap
-                  gap={8}
-                  mainAxisSize="max"
-                >
-                  <Text size="caption" weight="semibold" color="gold">
-                    {active.kpi}
-                  </Text>
-                  <Text size="caption" fontFamily="sans" color="neutral_300">
-                    Click card to flip back ↻
-                  </Text>
-                </HorizontalLayout>
-              </div>
+              <Spacer height={22} />
+
+              <Text
+                size="h3"
+                fontFamily="sans"
+                weight="semibold"
+                color="dark"
+                style={{ lineHeight: "1.45", minHeight: isMobile ? 104 : 112 }}
+              >
+                {typedQuote}
+                <span className={styles.typeCaret}>|</span>
+              </Text>
+
+              <Spacer height={24} />
+
+              <HorizontalLayout
+                justify="space-between"
+                align="center"
+                wrap
+                gap={8}
+                mainAxisSize="max"
+              >
+                <Text size="caption" weight="semibold" color="primary">
+                  — {active.author}
+                </Text>
+                <Text size="caption" fontFamily="sans" color="neutral_600">
+                  {timerPaused ? "Paused · Click to shuffle →" : "Click to shuffle & pause →"}
+                </Text>
+              </HorizontalLayout>
             </div>
           </div>
         </div>

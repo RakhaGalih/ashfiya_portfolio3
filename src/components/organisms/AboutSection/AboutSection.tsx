@@ -69,9 +69,6 @@ export function AboutSection() {
           >
             01 / ABOUT
           </Text>
-          <Text size="caption" fontFamily="sans" color="neutral_600">
-            Click underlined words
-          </Text>
         </HorizontalLayout>
 
         <Spacer height={isMobile ? 36 : 56} />
@@ -105,7 +102,8 @@ export function AboutSection() {
                 <span
                   role="button"
                   tabIndex={0}
-                  data-cursor="NOTE"
+                  onMouseEnter={() => setActiveNote("curious")}
+                  onFocus={() => setActiveNote("curious")}
                   onClick={() => setActiveNote("curious")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") setActiveNote("curious");
@@ -119,7 +117,8 @@ export function AboutSection() {
                 <span
                   role="button"
                   tabIndex={0}
-                  data-cursor="NOTE"
+                  onMouseEnter={() => setActiveNote("research")}
+                  onFocus={() => setActiveNote("research")}
                   onClick={() => setActiveNote("research")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") setActiveNote("research");
@@ -133,7 +132,8 @@ export function AboutSection() {
                 <span
                   role="button"
                   tabIndex={0}
-                  data-cursor="NOTE"
+                  onMouseEnter={() => setActiveNote("insights")}
+                  onFocus={() => setActiveNote("insights")}
                   onClick={() => setActiveNote("insights")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") setActiveNote("insights");
@@ -147,7 +147,8 @@ export function AboutSection() {
                 <span
                   role="button"
                   tabIndex={0}
-                  data-cursor="NOTE"
+                  onMouseEnter={() => setActiveNote("stories")}
+                  onFocus={() => setActiveNote("stories")}
                   onClick={() => setActiveNote("stories")}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") setActiveNote("stories");
@@ -176,14 +177,14 @@ export function AboutSection() {
           >
             <div className={styles.kpiItem}>
               <div className={styles.kpiValue}>
-                <CountUpText end={80} suffix="+" active={isVisible} />
+                <CountUpText end={80} suffix="+" active={isVisible} delayMs={240} />
               </div>
               <div className={styles.kpiLabel}>Published Data Articles</div>
             </div>
 
             <div className={styles.kpiItem}>
               <div className={styles.kpiValue}>
-                <CountUpText end={70} suffix="K+" active={isVisible} />
+                <CountUpText end={70} suffix="K+" active={isVisible} delayMs={300} />
               </div>
               <div className={styles.kpiLabel}>Organic Readers Reached</div>
             </div>
@@ -195,6 +196,7 @@ export function AboutSection() {
                   decimals={1}
                   suffix="K"
                   active={isVisible}
+                  delayMs={360}
                 />
               </div>
               <div className={styles.kpiLabel}>Social Engagements (14 Days)</div>
@@ -202,9 +204,9 @@ export function AboutSection() {
 
             <div className={styles.kpiItem}>
               <div className={styles.kpiValue}>
-                <CountUpText end={3} prefix="Top " active={isVisible} />
+                <CountUpText end={3} active={isVisible} delayMs={420} />
               </div>
-              <div className={styles.kpiLabel}>Best Intern &amp; National Medalist</div>
+              <div className={styles.kpiLabel}>National Medalist</div>
             </div>
           </div>
         </div>

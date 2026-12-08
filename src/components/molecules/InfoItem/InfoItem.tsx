@@ -35,6 +35,7 @@ interface CountUpTextProps {
   suffix?: string;
   active: boolean;
   durationMs?: number;
+  delayMs?: number;
 }
 
 export function CountUpText({
@@ -44,28 +45,41 @@ export function CountUpText({
   suffix = "",
   active,
   durationMs = 1900,
+  delayMs = 0,
 }: CountUpTextProps) {
   const [val, setVal] = useState(0);
 
   useEffect(() => {
     if (!active) return;
     let rafId = 0;
-    const start = performance.now();
+    let delayTimer = 0;
 
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setVal(end * eased);
-      if (progress < 1) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        setVal(end);
-      }
+    const startAnimation = () => {
+      const start = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setVal(end * eased);
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          setVal(end);
+        }
+      };
+      rafId = requestAnimationFrame(step);
     };
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [active, end, durationMs]);
+    if (delayMs > 0) {
+      delayTimer = window.setTimeout(startAnimation, delayMs);
+    } else {
+      startAnimation();
+    }
+
+    return () => {
+      window.clearTimeout(delayTimer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [active, end, durationMs, delayMs]);
 
   const formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val);
   return (
