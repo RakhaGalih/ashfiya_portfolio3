@@ -123,7 +123,7 @@ export function ProcessSection() {
             <VerticalLayout gap={20}>
               <Text
                 size="h1"
-                fontFamily="serif"
+                fontFamily="sans"
                 weight="bold"
                 color="cream"
                 letterSpacing="0.02em"

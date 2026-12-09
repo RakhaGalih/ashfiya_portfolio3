@@ -185,7 +185,7 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
 
               <Text
                 size="h1"
-                fontFamily="serif"
+                fontFamily="sans"
                 weight="bold"
                 color="dark"
                 align={textAlign}
@@ -475,7 +475,7 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
 
               <Text
                 size="h1"
-                fontFamily="serif"
+                fontFamily="sans"
                 weight="bold"
                 color="dark"
                 align={textAlign}

@@ -122,12 +122,12 @@ export function FooterSection() {
                 style={{ ["--reveal-delay" as string]: "100ms" }}
               >
                 <Text
-                  size="display"
-                  fontFamily="serif"
+                  size="h1"
+                  fontFamily="sans"
                   weight="bold"
                   color="cream"
                   letterSpacing="0.01em"
-                  style={{ lineHeight: "1.04", textTransform: "uppercase" }}
+                  style={{ lineHeight: "1.08", textTransform: "uppercase" }}
                 >
                   Got a story
                   <br />
@@ -235,7 +235,7 @@ export function FooterSection() {
                   <div className={styles.waxSeal}>A</div>
                   <Text
                     size="h2"
-                    fontFamily="serif"
+                    fontFamily="sans"
                     weight="bold"
                     color="primary"
                     align="center"
@@ -273,7 +273,7 @@ export function FooterSection() {
                     align="center"
                     mainAxisSize="max"
                   >
-                    <Text size="h3" fontFamily="serif" weight="bold" color="primary">
+                    <Text size="h3" fontFamily="sans" weight="bold" color="primary">
                       Dear Ashfiya,
                     </Text>
                     <Button

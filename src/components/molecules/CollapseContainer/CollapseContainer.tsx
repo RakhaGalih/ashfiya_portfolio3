@@ -55,7 +55,7 @@ export const CollapseContainer = ({
           <HorizontalLayout gap={14} align="center">
             {leftIcon && <Icon icon={leftIcon} size={20} color="primary" />}
             <VerticalLayout gap={2}>
-              <Text size="h4" fontFamily="serif" color="dark">
+              <Text size="h4" fontFamily="sans" color="dark">
                 {title}
               </Text>
               {subtitle && (

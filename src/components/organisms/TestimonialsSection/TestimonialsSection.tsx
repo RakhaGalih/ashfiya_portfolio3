@@ -168,11 +168,11 @@ export function TestimonialsSection() {
           >
             <VerticalLayout gap={20}>
               <Text
-                size="h1"
-                fontFamily="serif"
+                size="h2"
+                fontFamily="sans"
                 weight="bold"
                 color="dark"
-                letterSpacing="0.02em"
+                letterSpacing="0.01em"
                 style={{ textTransform: "uppercase" }}
               >
                 Words that

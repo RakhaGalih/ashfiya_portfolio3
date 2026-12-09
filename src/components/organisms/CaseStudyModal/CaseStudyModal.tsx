@@ -122,7 +122,7 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
 
               <Text
                 size="h2"
-                fontFamily="serif"
+                fontFamily="sans"
                 weight="bold"
                 color="cream"
                 align={textAlign}
