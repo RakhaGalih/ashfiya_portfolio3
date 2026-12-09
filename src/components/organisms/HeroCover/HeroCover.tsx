@@ -82,19 +82,20 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
   };
 
   return (
-    <header
-      className={styles.heroWrapper}
-      id="top"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-    >
-      <div className={styles.heroGrain} />
-
+    <>
       {/* SMART STICKY NAVIGATION (Hides on scroll down, reveals on scroll up) */}
       <nav
         className={`${styles.navBar} ${
           navScrolled ? styles.navBarScrolled : ""
         } ${!navVisible ? styles.navBarHidden : ""}`}
+        style={
+          navScrolled
+            ? {
+                backdropFilter: "blur(22px) saturate(160%)",
+                WebkitBackdropFilter: "blur(22px) saturate(160%)",
+              }
+            : undefined
+        }
         aria-label="Primary navigation"
       >
         <div className={styles.navInner}>
@@ -157,6 +158,14 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
           )}
         </div>
       </nav>
+
+      <header
+        className={styles.heroWrapper}
+        id="top"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      >
+        <div className={styles.heroGrain} />
 
       <div className={styles.inner}>
 
@@ -267,6 +276,7 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
           ))}
         </div>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
