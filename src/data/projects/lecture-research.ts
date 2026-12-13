@@ -17,7 +17,6 @@ export const LECTURE_RESEARCH_ASSETS = [
 
 export const LECTURE_RESEARCH_PROJECT: CaseStudy = {
   id: "lecture-quant-research",
-  issueNumber: "06",
   category: "research",
   categoryLabel: "Education · S-2 Manajemen",
   title: "Research Contribution (Lecture Projects)",

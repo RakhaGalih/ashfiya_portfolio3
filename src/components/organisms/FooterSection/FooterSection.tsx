@@ -31,6 +31,24 @@ function LinkedInLogo() {
   );
 }
 
+function GmailLogo() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+    </svg>
+  );
+}
+
+function GoodStatsLogo() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="3" y="13" width="4" height="8" rx="1.2" />
+      <rect x="10" y="8" width="4" height="13" rx="1.2" />
+      <rect x="17" y="3" width="4" height="18" rx="1.2" />
+    </svg>
+  );
+}
+
 export function FooterSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
@@ -38,28 +56,51 @@ export function FooterSection() {
   const [senderName, setSenderName] = useState("");
   const [projectTopic, setProjectTopic] = useState("");
   const [message, setMessage] = useState("");
-  const [copiedNotice, setCopiedNotice] = useState(false);
+  const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const handleComposeBrief = (e: React.FormEvent) => {
-    e.preventDefault();
+  const getGmailUrl = () => {
     const subject = encodeURIComponent(
       `[Ashfiya Portfolio] ${projectTopic || "Copywriting Inquiry"}`
     );
     const body = encodeURIComponent(
       `Hi Dilla,\n\nName: ${senderName || "-"}\nTopic: ${projectTopic || "-"}\n\n${message || "I'd like to discuss a writing project."}`
     );
-    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_INFO.email)}&su=${subject}&body=${body}`;
   };
 
-  const handleCopyBrief = async () => {
-    const formatted = `Hi Dilla! (${senderName || "Client"})\nProject: ${projectTopic || "Copywriting"}\nNotes: ${message || "Let's collaborate."}`;
+  const handleComposeBrief = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (sendStatus === "sending") return;
+    setSendStatus("sending");
+
     try {
-      await navigator.clipboard.writeText(formatted);
-      setCopiedNotice(true);
-      setTimeout(() => setCopiedNotice(false), 2600);
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_INFO.email)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `[Ashfiya Portfolio] ${projectTopic || "Copywriting Inquiry"}`,
+            name: senderName || "Visitor",
+            project: projectTopic || "Copywriting Inquiry",
+            message: message || "I'd like to discuss a writing project.",
+          }),
+        }
+      );
+
+      if (!res.ok) throw new Error("Failed to send");
+      setSendStatus("sent");
+      setSenderName("");
+      setProjectTopic("");
+      setMessage("");
+      setTimeout(() => setSendStatus("idle"), 4000);
     } catch {
-      setCopiedNotice(true);
-      setTimeout(() => setCopiedNotice(false), 2600);
+      setSendStatus("error");
+      window.open(getGmailUrl(), "_blank", "noopener,noreferrer");
+      setTimeout(() => setSendStatus("idle"), 3500);
     }
   };
 
@@ -177,8 +218,9 @@ export function FooterSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.socialPill}
+                    aria-label="GoodStats Profile"
                   >
-                    <Icon icon="externalLink" size={14} color="cream" />
+                    <GoodStatsLogo />
                     <span>{CONTACT_INFO.goodstatsLabel}</span>
                   </a>
                 </HorizontalLayout>
@@ -329,11 +371,20 @@ export function FooterSection() {
                           type="submit"
                           variant="primary"
                           color="primary"
+                          disabled={sendStatus === "sending"}
                           style={{ borderRadius: "999px", padding: "11px 22px" }}
                         >
                           <HorizontalLayout gap={8} align="center">
                             <Icon icon="message" size={16} color="white" />
-                            <span>Send Email</span>
+                            <span>
+                              {sendStatus === "sending"
+                                ? "Sending..."
+                                : sendStatus === "sent"
+                                  ? "Sent ✓"
+                                  : sendStatus === "error"
+                                    ? "Opening Gmail..."
+                                    : "Send Email"}
+                            </span>
                           </HorizontalLayout>
                         </Button>
 
@@ -341,10 +392,15 @@ export function FooterSection() {
                           type="button"
                           variant="outline"
                           color="primary"
-                          onClick={handleCopyBrief}
+                          onClick={() =>
+                            window.open(getGmailUrl(), "_blank", "noopener,noreferrer")
+                          }
                           style={{ borderRadius: "999px", padding: "11px 18px" }}
                         >
-                          {copiedNotice ? "Copied!" : "Copy Brief"}
+                          <HorizontalLayout gap={8} align="center">
+                            <GmailLogo />
+                            <span>Open Gmail</span>
+                          </HorizontalLayout>
                         </Button>
                       </HorizontalLayout>
                     </VerticalLayout>

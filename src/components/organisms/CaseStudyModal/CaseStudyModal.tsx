@@ -26,6 +26,10 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
     igUrl?: string;
   } | null>(null);
   const [activeEmbedCode, setActiveEmbedCode] = useState<string | null>(null);
+  const [imgState, setImgState] = useState<{ itemId: string; idx: number }>({
+    itemId: "",
+    idx: 0,
+  });
 
   useEffect(() => {
     if (!item) return;
@@ -160,160 +164,199 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
 
         <div style={{ padding: isMobile ? "22px 20px" : "30px 34px" }}>
           <VerticalLayout gap={24} fullWidth>
-            {/* Visual Gallery with Natural Aspect Fit + Full Size Button */}
-            {item.images && item.images.length > 0 && (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    item.images.length === 1
-                      ? "1fr"
-                      : isMobile
-                        ? "1fr"
-                        : "repeat(2, 1fr)",
-                  gap: 16,
-                }}
-              >
-                {item.images.map((img) => {
-                  const isPlaying =
-                    Boolean(img.videoSrc) && activeEmbedCode === img.videoSrc;
-                  return (
-                    <div
-                      key={img.src}
-                      style={{
-                        borderRadius: 10,
-                        overflow: "hidden",
-                        border: "1px solid #cbb8b4",
-                        backgroundColor: "#f2ebe0",
-                        display: "flex",
-                        flexDirection: "column",
-                      }}
-                    >
-                      <div
+            {/* Visual Gallery — Single Item Carousel when > 1 image */}
+            {item.images && item.images.length > 0 && (() => {
+              const total = item.images.length;
+              const currentIdx =
+                imgState.itemId === item.id ? imgState.idx % total : 0;
+              const img = item.images[currentIdx];
+              const isPlaying =
+                Boolean(img.videoSrc) && activeEmbedCode === img.videoSrc;
+
+              const goPrev = () => {
+                setActiveEmbedCode(null);
+                setImgState({
+                  itemId: item.id,
+                  idx: (currentIdx - 1 + total) % total,
+                });
+              };
+
+              const goNext = () => {
+                setActiveEmbedCode(null);
+                setImgState({
+                  itemId: item.id,
+                  idx: (currentIdx + 1) % total,
+                });
+              };
+
+              return (
+                <div
+                  style={{
+                    borderRadius: 10,
+                    overflow: "hidden",
+                    border: "1px solid #cbb8b4",
+                    backgroundColor: "#f2ebe0",
+                    display: "flex",
+                    flexDirection: "column",
+                  }}
+                >
+                  <div
+                    onClick={total > 1 && !isPlaying ? goNext : undefined}
+                    title={total > 1 && !isPlaying ? "Tap to view next" : undefined}
+                    style={{
+                      position: "relative",
+                      width: "100%",
+                      height: isPlaying ? 420 : isMobile ? 280 : 340,
+                      backgroundColor: isPlaying ? "#140507" : "#f2ebe0",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: isPlaying ? 0 : 8,
+                      cursor: total > 1 && !isPlaying ? "pointer" : "default",
+                    }}
+                  >
+                    {isPlaying && img.videoSrc ? (
+                      <video
+                        src={img.videoSrc}
+                        poster={img.src}
+                        controls
+                        autoPlay
+                        playsInline
+                        loop
                         style={{
-                          position: "relative",
                           width: "100%",
-                          height: isPlaying
-                            ? 420
-                            : item.images!.length === 1
-                              ? 320
-                              : 270,
-                          backgroundColor: isPlaying ? "#140507" : "#f2ebe0",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          padding: isPlaying ? 0 : 8,
+                          height: "100%",
+                          objectFit: "contain",
+                          backgroundColor: "#140507",
                         }}
+                      />
+                    ) : (
+                      <Image
+                        key={img.src}
+                        src={img.src}
+                        alt={img.caption}
+                        width="100%"
+                        height="100%"
+                        fit="contain"
+                        skeleton={false}
+                      />
+                    )}
+                  </div>
+
+                  <div
+                    style={{
+                      padding: "10px 14px",
+                      borderTop: "1px solid #e4d9cf",
+                      backgroundColor: "#fcf9f5",
+                    }}
+                  >
+                    <HorizontalLayout
+                      justify={isMobile ? "center" : "space-between"}
+                      align="center"
+                      gap={10}
+                      wrap
+                      mainAxisSize="max"
+                    >
+                      <Text
+                        size="caption"
+                        color="neutral_700"
+                        align={textAlign}
+                        style={{ flex: isMobile ? "1 1 100%" : "1 1 180px" }}
                       >
-                        {isPlaying && img.videoSrc ? (
-                          <video
-                            src={img.videoSrc}
-                            poster={img.src}
-                            controls
-                            autoPlay
-                            playsInline
-                            loop
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "contain",
-                              backgroundColor: "#140507",
-                            }}
-                          />
-                        ) : (
-                          <Image
-                            src={img.src}
-                            alt={img.caption}
-                            width="100%"
-                            height="100%"
-                            fit="contain"
-                            skeleton={false}
-                          />
-                        )}
-                      </div>
+                        {img.caption}
+                      </Text>
 
-                      <div
-                        style={{
-                          padding: "10px 12px",
-                          borderTop: "1px solid #e4d9cf",
-                          backgroundColor: "#fcf9f5",
-                        }}
-                      >
-                        <HorizontalLayout
-                          justify={isMobile ? "center" : "space-between"}
-                          align="center"
-                          gap={10}
-                          wrap
-                          mainAxisSize="max"
-                        >
-                          <Text
-                            size="caption"
-                            color="neutral_700"
-                            align={textAlign}
-                            style={{ flex: isMobile ? "1 1 100%" : "1 1 160px" }}
-                          >
-                            {img.caption}
-                          </Text>
-
-                          <HorizontalLayout gap={6} align="center" justify={rowJustify}>
-                            {img.videoSrc && (
-                              <Button
-                                type="button"
-                                variant="primary"
-                                color="primary"
-                                onClick={() =>
-                                  setActiveEmbedCode(
-                                    isPlaying ? null : img.videoSrc!
-                                  )
-                                }
-                                style={{
-                                  padding: "6px 12px",
-                                  borderRadius: "999px",
-                                  fontSize: "12px",
-                                }}
-                              >
-                                {isPlaying ? "Close Video" : "▶ Play Reel"}
-                              </Button>
-                            )}
-
+                      <HorizontalLayout gap={6} align="center" justify={rowJustify} wrap>
+                        {total > 1 && (
+                          <>
                             <Button
                               type="button"
                               variant="outline"
                               color="primary"
-                              onClick={() => setFullSizeImg(img)}
+                              onClick={goPrev}
                               style={{
                                 padding: "6px 12px",
                                 borderRadius: "999px",
                                 fontSize: "12px",
                               }}
                             >
-                              Full Size ⤢
+                              ← Prev
                             </Button>
+                            <Text size="caption" weight="semibold" color="primary">
+                              {currentIdx + 1} / {total}
+                            </Text>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              color="primary"
+                              onClick={goNext}
+                              style={{
+                                padding: "6px 12px",
+                                borderRadius: "999px",
+                                fontSize: "12px",
+                              }}
+                            >
+                              Next →
+                            </Button>
+                          </>
+                        )}
 
-                            {img.igUrl && (
-                              <a
-                                href={img.igUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{
-                                  fontSize: "12px",
-                                  fontWeight: 600,
-                                  color: "#4a000d",
-                                  textDecoration: "none",
-                                  padding: "4px 6px",
-                                }}
-                              >
-                                IG ↗
-                              </a>
-                            )}
-                          </HorizontalLayout>
-                        </HorizontalLayout>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                        {img.videoSrc && (
+                          <Button
+                            type="button"
+                            variant="primary"
+                            color="primary"
+                            onClick={() =>
+                              setActiveEmbedCode(
+                                isPlaying ? null : img.videoSrc!
+                              )
+                            }
+                            style={{
+                              padding: "6px 12px",
+                              borderRadius: "999px",
+                              fontSize: "12px",
+                            }}
+                          >
+                            {isPlaying ? "Close Video" : "▶ Play Reel"}
+                          </Button>
+                        )}
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          color="primary"
+                          onClick={() => setFullSizeImg(img)}
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            fontSize: "12px",
+                          }}
+                        >
+                          Full Size ⤢
+                        </Button>
+
+                        {img.igUrl && (
+                          <a
+                            href={img.igUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              fontSize: "12px",
+                              fontWeight: 600,
+                              color: "#4a000d",
+                              textDecoration: "none",
+                              padding: "4px 6px",
+                            }}
+                          >
+                            IG ↗
+                          </a>
+                        )}
+                      </HorizontalLayout>
+                    </HorizontalLayout>
+                  </div>
+                </div>
+              );
+            })()}
 
             <Container
               backgroundColor="cream_alt"

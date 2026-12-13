@@ -1,15 +1,21 @@
 import ashfiyaPortrait from "../assets/photos/profile/ASHFIYA's Photo.png";
 import {
-  GOODSTATS_ARTICLES,
-  GOODSTATS_PROFILE_URL,
-  HOOAPYN_SOSMED,
-  IMA_KPI_ASSET,
-  LECTURE_RESEARCH_ASSETS,
-} from "./projects";
+  FEATURED_CASE_STUDIES,
+  FEATURED_WORKS,
+  type FeaturedArticle,
+  type FeaturedWorkEntry,
+} from "./featured";
+import { GOODSTATS_PROFILE_URL } from "./featured/goodstats";
+import { PROJECT_CASE_STUDIES, type CaseStudy } from "./projects";
 
 export {
-  CASE_STUDIES,
+  FEATURED_WORKS,
   GOODSTATS_PROFILE_URL,
+  type FeaturedArticle,
+  type FeaturedWorkEntry,
+};
+
+export {
   OTHER_PROJECTS,
   type CaseStudy,
   type CopySnippet,
@@ -19,12 +25,13 @@ export {
   type WorkMetric,
 } from "./projects";
 
+export const CASE_STUDIES: CaseStudy[] = [
+  ...FEATURED_CASE_STUDIES,
+  ...PROJECT_CASE_STUDIES,
+];
+
 export const ASSETS = {
   portrait: ashfiyaPortrait,
-  articles: GOODSTATS_ARTICLES,
-  sosmed: HOOAPYN_SOSMED,
-  research: LECTURE_RESEARCH_ASSETS,
-  kpi: IMA_KPI_ASSET,
 };
 
 export const PROFILE = {

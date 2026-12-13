@@ -99,13 +99,13 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
         aria-label="Primary navigation"
       >
         <div className={styles.navInner}>
-          <HorizontalLayout
-            justify={isMobile ? "flex-end" : "center"}
-            align="center"
-            mainAxisSize="max"
-            gap={16}
-          >
-            {!isMobile ? (
+          {!isMobile ? (
+            <HorizontalLayout
+              justify="center"
+              align="center"
+              mainAxisSize="max"
+              gap={16}
+            >
               <HorizontalLayout gap={44} align="center">
                 {NAV_ITEMS.map((item) => (
                   <ClickableText
@@ -121,24 +121,44 @@ export function HeroCover({ revealed = true }: { revealed?: boolean }) {
                   </ClickableText>
                 ))}
               </HorizontalLayout>
-            ) : (
+            </HorizontalLayout>
+          ) : !mobileMenuOpen ? (
+            <HorizontalLayout
+              justify="flex-end"
+              align="center"
+              mainAxisSize="max"
+              gap={16}
+            >
               <IconButton
-                icon={mobileMenuOpen ? "close" : "menu"}
+                icon="menu"
                 color="cream"
                 size={18}
                 padding="sm"
-                aria-label="Toggle navigation menu"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label="Open navigation menu"
+                onClick={() => setMobileMenuOpen(true)}
                 style={{
                   backgroundColor: "rgba(250, 246, 240, 0.1)",
                   border: "1px solid rgba(250, 246, 240, 0.25)",
                 }}
               />
-            )}
-          </HorizontalLayout>
-
-          {isMobile && mobileMenuOpen && (
+            </HorizontalLayout>
+          ) : (
             <div className={styles.mobileMenuPanel}>
+              <IconButton
+                icon="close"
+                color="cream"
+                size={16}
+                padding="sm"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  position: "absolute",
+                  top: 10,
+                  right: 10,
+                  backgroundColor: "rgba(250, 246, 240, 0.1)",
+                  border: "1px solid rgba(250, 246, 240, 0.25)",
+                }}
+              />
               <VerticalLayout gap={12} align="center">
                 {NAV_ITEMS.map((item) => (
                   <ClickableText

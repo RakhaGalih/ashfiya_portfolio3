@@ -1,61 +1,10 @@
 import { useEffect, useState } from "react";
+import { SERVICES, type ServiceItem } from "../../../data/services";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Text } from "../../atoms/display/Text/Text";
 import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import styles from "./ServicesSection.module.css";
-
-interface ServiceItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: "chart" | "reel" | "search" | "sparkle" | "target" | "pitch";
-}
-
-const SERVICES: ServiceItem[] = [
-  {
-    id: "data-journalism",
-    title: "Data Journalism",
-    description:
-      "Translating dense national datasets, BPS reports, and survey findings into clear, high-retention editorial stories.",
-    icon: "chart",
-  },
-  {
-    id: "fb-social-copy",
-    title: "F&B Social Copy",
-    description:
-      "Scroll-stopping Reels scripts, carousel narratives, and playful Gen-Z brand voices tailored for food & beverage.",
-    icon: "reel",
-  },
-  {
-    id: "consumer-research",
-    title: "Consumer Research",
-    description:
-      "Quantitative and qualitative synthesis using SPSS, SmartPLS, and stakeholder interviews to uncover sharp angles.",
-    icon: "search",
-  },
-  {
-    id: "brand-storytelling",
-    title: "Brand Storytelling",
-    description:
-      "Shaping cohesive brand manifestos, editorial tone-of-voice guides, and human-centered narrative arcs.",
-    icon: "sparkle",
-  },
-  {
-    id: "campaign-strategy",
-    title: "Campaign Strategy",
-    description:
-      "Aligning messaging pillars with measurable KPIs, content calendars, and multi-channel audience journeys.",
-    icon: "target",
-  },
-  {
-    id: "pitch-narrative",
-    title: "Pitch Narrative",
-    description:
-      "Structuring persuasive competition decks, analytical essays, and executive proposals that win stakeholders.",
-    icon: "pitch",
-  },
-];
 
 function ServiceIcon({ type }: { type: ServiceItem["icon"] }) {
   switch (type) {

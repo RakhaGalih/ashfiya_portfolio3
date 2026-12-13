@@ -5,7 +5,7 @@ import sosmed4Img from "../../assets/photos/projects/hooapyn/sosmed4.png";
 import reels1Video from "../../assets/videos/reels/reels1.mp4";
 import reels2Video from "../../assets/videos/reels/reels2.mp4";
 import reels3Video from "../../assets/videos/reels/reels3.mp4";
-import type { CaseStudy, ReelAsset } from "./types";
+import type { CaseStudy, ReelAsset } from "../projects/types";
 
 export const HOOAPYN_SOSMED: ReelAsset[] = [
   {
@@ -45,7 +45,6 @@ export const HOOAPYN_SOSMED: ReelAsset[] = [
 
 export const HOOAPYN_PROJECT: CaseStudy = {
   id: "hooapyn-fb",
-  issueNumber: "01",
   category: "social",
   categoryLabel: "F&B Social Media",
   title: "Hooapyn! Kawantawa",

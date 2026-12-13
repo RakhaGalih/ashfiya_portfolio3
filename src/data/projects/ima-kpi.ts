@@ -9,7 +9,6 @@ export const IMA_KPI_ASSET = {
 
 export const IMA_KPI_PROJECT: CaseStudy = {
   id: "ima-kpi-system",
-  issueNumber: "07",
   category: "research",
   categoryLabel: "Organization Project",
   title: "Build KPI System — IMA Sc Telkom University",

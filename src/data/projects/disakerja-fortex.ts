@@ -3,7 +3,6 @@ import type { CaseStudy, EditorialProjectCard } from "./types";
 
 export const DISAKERJA_FORTEX_PROJECT: CaseStudy = {
   id: "disakerja-fortex",
-  issueNumber: "03",
   category: "competitions",
   categoryLabel: "UI/UX Competition",
   title: "DisaKerja — FORTEX 5.0",

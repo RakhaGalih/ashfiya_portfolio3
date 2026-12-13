@@ -28,7 +28,6 @@ export interface ReelAsset {
 
 export interface CaseStudy {
   id: string;
-  issueNumber: string;
   category: Exclude<WorkCategory, "all">;
   categoryLabel: string;
   title: string;

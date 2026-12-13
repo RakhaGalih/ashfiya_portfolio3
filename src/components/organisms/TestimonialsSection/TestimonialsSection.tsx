@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { TESTIMONIALS } from "../../../data/testimonials";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Text } from "../../atoms/display/Text/Text";
@@ -6,45 +7,6 @@ import { HorizontalLayout } from "../../atoms/layouts/HorizontalLayout/Horizonta
 import { Spacer } from "../../atoms/layouts/Spacer/Spacer";
 import { VerticalLayout } from "../../atoms/layouts/VerticalLayout/VerticalLayout";
 import styles from "./TestimonialsSection.module.css";
-
-const TESTIMONIALS = [
-  {
-    id: "goodstats",
-    label: "GoodStats",
-    roleLabel: "EDITORIAL TEAM · GOODSTATS INDONESIA",
-    quote:
-      "“Dilla turns dense BPS and economic datasets into crisp, human-first stories that readers actually finish—earning her Top 3 Best Intern.”",
-    author: "Editorial Desk · GoodStats Indonesia",
-    contextLabel: "COLLABORATION CONTEXT",
-    contextText:
-      "80 published data journalism articles reaching 70K+ organic readers with 14K peak article views.",
-    kpi: "80 Articles · 70K+ Readers",
-  },
-  {
-    id: "hooapyn",
-    label: "Hooapyn F&B",
-    roleLabel: "BRAND FOUNDER · HOOAPYN! KAWANTAWA",
-    quote:
-      "“Her hooks felt effortlessly relatable to campus audiences. Within two weeks our Reels and brand story finally clicked with new customers.”",
-    author: "Founder · Hooapyn! Kawantawa",
-    contextLabel: "COLLABORATION CONTEXT",
-    contextText:
-      "Social copywriting, short-form Reels hooks, and brand intro carousel driving 23.3K engagements in 14 days.",
-    kpi: "23.3K Engagements · 14 Days",
-  },
-  {
-    id: "ima-sc",
-    label: "IMA Sc Telkom",
-    roleLabel: "ORGANIZATION BOARD · IMA SC TELKOM UNIV.",
-    quote:
-      "“Structured, thorough, and easy to work with. The quarterly KPI system she built gave all 6 divisions clear visibility and fair evaluation.”",
-    author: "Executive Board · IMA Sc Telkom University",
-    contextLabel: "COLLABORATION CONTEXT",
-    contextText:
-      "Designed and maintained the 2025 quarterly KPI dashboard covering 40 staff members across 6 divisions.",
-    kpi: "40 Staff · 6 Divisions",
-  },
-];
 
 function useTypewriter(text: string, active: boolean, speedMs = 20) {
   const [state, setState] = useState<{ text: string; len: number }>({

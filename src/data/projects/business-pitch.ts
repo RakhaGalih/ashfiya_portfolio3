@@ -3,7 +3,6 @@ import type { CaseStudy, EditorialProjectCard } from "./types";
 
 export const BUSINESS_PITCH_PROJECT: CaseStudy = {
   id: "business-pitch-2023",
-  issueNumber: "04",
   category: "competitions",
   categoryLabel: "Business Pitching",
   title: "Our Priority — Business Pitch",

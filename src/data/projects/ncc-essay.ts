@@ -3,7 +3,6 @@ import type { CaseStudy, EditorialProjectCard } from "./types";
 
 export const NCC_ESSAY_PROJECT: CaseStudy = {
   id: "ncc-essay-2026",
-  issueNumber: "05",
   category: "competitions",
   categoryLabel: "Essay Competition",
   title: "Blockchain Essay — NCC",

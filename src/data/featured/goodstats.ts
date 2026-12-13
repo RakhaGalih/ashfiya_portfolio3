@@ -2,7 +2,7 @@ import article1Img from "../../assets/photos/projects/goodstats/article1.png";
 import article2Img from "../../assets/photos/projects/goodstats/article2.png";
 import article3Img from "../../assets/photos/projects/goodstats/article3.png";
 import articleProfileImg from "../../assets/photos/projects/goodstats/profile.png";
-import type { CaseStudy } from "./types";
+import type { CaseStudy } from "../projects/types";
 
 export const GOODSTATS_PROFILE_URL = "https://goodstats.id/u/daylxyz2330?page=8";
 
@@ -39,7 +39,6 @@ export const GOODSTATS_ARTICLES = [
 
 export const GOODSTATS_PROJECT: CaseStudy = {
   id: "goodstats-editorial",
-  issueNumber: "02",
   category: "editorial",
   categoryLabel: "Data Journalism",
   title: "GoodStats Indonesia",
