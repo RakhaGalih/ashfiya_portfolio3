@@ -111,6 +111,7 @@ export function FooterSection() {
       style={{
         background: "linear-gradient(180deg, #4a000d 0%, #260006 100%)",
         color: "var(--cream)",
+        overflowX: "clip",
       }}
     >
       <div

@@ -76,6 +76,8 @@
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -83,7 +85,8 @@ body {
   background-color: var(--cream);
   color: var(--dark);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 button,

@@ -40,7 +40,7 @@ export function EditorialPortfolioTemplate() {
   }, []);
 
   return (
-    <main>
+    <main style={{ overflowX: "clip", maxWidth: "100%" }}>
       {/* Top Magazine Reading Progress Bar */}
       <div
         aria-hidden="true"

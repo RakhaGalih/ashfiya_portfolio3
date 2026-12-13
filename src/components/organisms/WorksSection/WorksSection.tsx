@@ -455,7 +455,7 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
   const textAlign = isMobile ? "center" : "left";
 
   return (
-    <section id="works">
+    <section id="works" style={{ overflowX: "clip" }}>
       {/* TOP HALF — CREAM BACKGROUND (Featured Works) */}
       <div
         style={{

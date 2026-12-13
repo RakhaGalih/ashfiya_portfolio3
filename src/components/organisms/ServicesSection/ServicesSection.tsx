@@ -108,6 +108,7 @@ export function ServicesSection() {
         background: "linear-gradient(180deg, #4a000d 0%, #300008 100%)",
         padding: isMobile ? "84px 20px" : "128px 36px",
         color: "var(--cream)",
+        overflowX: "clip",
       }}
     >
       <div
