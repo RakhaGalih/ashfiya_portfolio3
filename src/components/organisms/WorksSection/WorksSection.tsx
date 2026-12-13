@@ -27,12 +27,10 @@ interface WorksSectionProps {
 }
 
 function FeaturedReelsWork({
-  index,
   caseStudy,
   reels,
   onSelectCase,
 }: {
-  index: number;
   caseStudy: CaseStudy;
   reels: ReelAsset[];
   onSelectCase: (item: CaseStudy) => void;
@@ -70,7 +68,7 @@ function FeaturedReelsWork({
               letterSpacing="0.18em"
               style={{ textTransform: "uppercase" }}
             >
-              0{index} · {caseStudy.categoryLabel}
+              {caseStudy.categoryLabel}
             </Text>
             <StatusBadge variant={caseStudy.badgeVariant}>
               {caseStudy.badgeText}
@@ -259,12 +257,10 @@ function FeaturedReelsWork({
 }
 
 function FeaturedArticlesWork({
-  index,
   caseStudy,
   articles,
   onSelectCase,
 }: {
-  index: number;
   caseStudy: CaseStudy;
   articles: FeaturedArticle[];
   onSelectCase: (item: CaseStudy) => void;
@@ -384,7 +380,7 @@ function FeaturedArticlesWork({
               letterSpacing="0.18em"
               style={{ textTransform: "uppercase" }}
             >
-              0{index} · {caseStudy.categoryLabel}
+              {caseStudy.categoryLabel}
             </Text>
             <StatusBadge variant={caseStudy.badgeVariant}>
               {caseStudy.badgeText}
@@ -500,11 +496,10 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             </HorizontalLayout>
           </div>
 
-          {FEATURED_WORKS.map((item, idx) =>
+          {FEATURED_WORKS.map((item) =>
             item.reels ? (
               <FeaturedReelsWork
                 key={item.key}
-                index={idx + 1}
                 caseStudy={item.caseStudy}
                 reels={item.reels}
                 onSelectCase={onSelectCase}
@@ -512,7 +507,6 @@ export function WorksSection({ onSelectCase }: WorksSectionProps) {
             ) : item.articles ? (
               <FeaturedArticlesWork
                 key={item.key}
-                index={idx + 1}
                 caseStudy={item.caseStudy}
                 articles={item.articles}
                 onSelectCase={onSelectCase}
