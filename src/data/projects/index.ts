@@ -1,0 +1,50 @@
+import { HOOAPYN_PROJECT, HOOAPYN_SOSMED } from "./01-hooapyn";
+import {
+  GOODSTATS_ARTICLES,
+  GOODSTATS_PROFILE_URL,
+  GOODSTATS_PROJECT,
+} from "./02-goodstats";
+import {
+  DISAKERJA_FORTEX_CARD,
+  DISAKERJA_FORTEX_PROJECT,
+} from "./03-disakerja-fortex";
+import {
+  BUSINESS_PITCH_CARD,
+  BUSINESS_PITCH_PROJECT,
+} from "./04-business-pitch";
+import { NCC_ESSAY_CARD, NCC_ESSAY_PROJECT } from "./05-ncc-essay";
+import {
+  LECTURE_RESEARCH_ASSETS,
+  LECTURE_RESEARCH_CARD,
+  LECTURE_RESEARCH_PROJECT,
+} from "./06-lecture-research";
+import { IMA_KPI_ASSET, IMA_KPI_CARD, IMA_KPI_PROJECT } from "./07-ima-kpi";
+import type { CaseStudy, EditorialProjectCard } from "./types";
+
+export const CASE_STUDIES: CaseStudy[] = [
+  HOOAPYN_PROJECT,
+  GOODSTATS_PROJECT,
+  DISAKERJA_FORTEX_PROJECT,
+  BUSINESS_PITCH_PROJECT,
+  NCC_ESSAY_PROJECT,
+  LECTURE_RESEARCH_PROJECT,
+  IMA_KPI_PROJECT,
+];
+
+export const OTHER_PROJECTS: EditorialProjectCard[] = [
+  DISAKERJA_FORTEX_CARD,
+  BUSINESS_PITCH_CARD,
+  NCC_ESSAY_CARD,
+  LECTURE_RESEARCH_CARD,
+  IMA_KPI_CARD,
+];
+
+export {
+  GOODSTATS_ARTICLES,
+  GOODSTATS_PROFILE_URL,
+  HOOAPYN_SOSMED,
+  IMA_KPI_ASSET,
+  LECTURE_RESEARCH_ASSETS,
+};
+
+export * from "./types";

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
 import { useScrollReveal } from "../../../hooks/useScrollReveal";
 import { Text } from "../../atoms/display/Text/Text";
@@ -120,6 +120,36 @@ export function ServicesSection() {
   const { isMobile } = useBreakpoint();
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
+  const [timerPaused, setTimerPaused] = useState(false);
+
+  const activeIndex = Math.max(
+    0,
+    SERVICES.findIndex((s) => s.id === activeId)
+  );
+  const activeService = SERVICES[activeIndex];
+
+  useEffect(() => {
+    if (!isMobile || !isVisible || timerPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveId((prev) => {
+        const idx = SERVICES.findIndex((s) => s.id === prev);
+        const nextIdx = (idx + 1) % SERVICES.length;
+        return SERVICES[nextIdx].id;
+      });
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [isMobile, isVisible, timerPaused]);
+
+  const handleMobileNext = () => {
+    setTimerPaused(true);
+    const nextIdx = (activeIndex + 1) % SERVICES.length;
+    setActiveId(SERVICES[nextIdx].id);
+  };
+
+  const handleMobileSelect = (id: string) => {
+    setTimerPaused(true);
+    setActiveId(id);
+  };
 
   return (
     <section
@@ -158,44 +188,93 @@ export function ServicesSection() {
 
         <Spacer height={isMobile ? 28 : 40} />
 
-        <div className={styles.serviceGrid}>
-          {SERVICES.map((service, idx) => {
-            const isActive = activeId === service.id;
-            return (
-              <div
-                key={service.id}
-                className="reveal-stagger"
-                style={{ ["--reveal-delay" as string]: `${idx * 70}ms` }}
-              >
+        {isMobile ? (
+          <div className={styles.mobileWrap}>
+            <div
+              key={activeService.id}
+              role="button"
+              tabIndex={0}
+              className={`${styles.serviceCard} ${styles.serviceCardActive} ${styles.mobileCardAnim}`}
+              onClick={handleMobileNext}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleMobileNext();
+                }
+              }}
+            >
+              <div className={styles.cardPattern} aria-hidden="true" />
+
+              <div className={styles.iconBox}>
+                <ServiceIcon type={activeService.icon} />
+              </div>
+
+              <div className={styles.cardBody}>
+                <h3 className={styles.cardTitle}>{activeService.title}</h3>
+                <p className={styles.cardDesc}>{activeService.description}</p>
+              </div>
+            </div>
+
+            <div className={styles.mobileTabs} role="tablist" aria-label="Services">
+              {SERVICES.map((service) => {
+                const isActive = service.id === activeService.id;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`${styles.mobileTabBtn} ${
+                      isActive ? styles.mobileTabBtnActive : ""
+                    }`}
+                    onClick={() => handleMobileSelect(service.id)}
+                  >
+                    {service.title}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className={styles.serviceGrid}>
+            {SERVICES.map((service, idx) => {
+              const isActive = activeId === service.id;
+              return (
                 <div
-                  role="button"
-                  tabIndex={0}
-                  className={`${styles.serviceCard} ${
-                    isActive ? styles.serviceCardActive : ""
-                  }`}
-                  onClick={() => setActiveId(service.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveId(service.id);
-                    }
-                  }}
+                  key={service.id}
+                  className="reveal-stagger"
+                  style={{ ["--reveal-delay" as string]: `${idx * 70}ms` }}
                 >
-                  <div className={styles.cardPattern} aria-hidden="true" />
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    className={`${styles.serviceCard} ${
+                      isActive ? styles.serviceCardActive : ""
+                    }`}
+                    onClick={() => setActiveId(service.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveId(service.id);
+                      }
+                    }}
+                  >
+                    <div className={styles.cardPattern} aria-hidden="true" />
 
-                  <div className={styles.iconBox}>
-                    <ServiceIcon type={service.icon} />
-                  </div>
+                    <div className={styles.iconBox}>
+                      <ServiceIcon type={service.icon} />
+                    </div>
 
-                  <div className={styles.cardBody}>
-                    <h3 className={styles.cardTitle}>{service.title}</h3>
-                    <p className={styles.cardDesc}>{service.description}</p>
+                    <div className={styles.cardBody}>
+                      <h3 className={styles.cardTitle}>{service.title}</h3>
+                      <p className={styles.cardDesc}>{service.description}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import {
   ASSETS,
   CASE_STUDIES,
   GOODSTATS_PROFILE_URL,
+  OTHER_PROJECTS,
   type CaseStudy,
 } from "../../../data/portfolioData";
 import { useBreakpoint } from "../../../hooks/useBreakpoint";
@@ -23,78 +24,6 @@ import styles from "./WorksSection.module.css";
 interface WorksSectionProps {
   onSelectCase: (item: CaseStudy) => void;
 }
-
-interface EditorialProjectCard {
-  id: string;
-  caseId: string;
-  topLeftTag: string;
-  topRightBadge: string;
-  kicker: string;
-  title: string;
-  subtitle: string;
-  imageSrc: string;
-  imagePosition?: string;
-  imageFit?: "cover" | "contain";
-  wide?: boolean;
-}
-
-const OTHER_PROJECTS: EditorialProjectCard[] = [
-  {
-    id: "disakerja-fortex",
-    caseId: "disakerja-fortex",
-    topLeftTag: "UI/UX COMPETITION // 2025",
-    topRightBadge: "2ND PLACE",
-    kicker: "JUARA II · FORTEX 5.0 NATIONAL WINNER",
-    title: "DISAKERJA — FORTEX 5.0",
-    subtitle: "Disability Employment Research, Interviews & App Prototype",
-    imageSrc: ASSETS.competitions[0].src,
-    imagePosition: "center 22%",
-  },
-  {
-    id: "business-pitch-2023",
-    caseId: "business-pitch-2023",
-    topLeftTag: "BUSINESS PITCH // 2023",
-    topRightBadge: "2ND PLACE",
-    kicker: "JUARA II · BUSINESS PITCHING DEMO",
-    title: "OUR PRIORITY — BUSINESS PITCH",
-    subtitle: "Problem Analysis, App Prototyping & Live Pitch Narrative",
-    imageSrc: ASSETS.competitions[1].src,
-    imagePosition: "center 22%",
-  },
-  {
-    id: "ncc-essay-2026",
-    caseId: "ncc-essay-2026",
-    topLeftTag: "ANALYTICAL ESSAY // 2026",
-    topRightBadge: "3RD PLACE",
-    kicker: "BRONZE MEDALIST · NUSANTARA CREATIVE COMP.",
-    title: "BLOCKCHAIN ESSAY — NCC",
-    subtitle: "Conceptual Research, Process Flowchart & Narrative Writing",
-    imageSrc: ASSETS.competitions[2].src,
-    imagePosition: "center 22%",
-  },
-  {
-    id: "lecture-quant-research",
-    caseId: "lecture-quant-research",
-    topLeftTag: "ACADEMIC RESEARCH // S-2",
-    topRightBadge: "N = 306",
-    kicker: "EXCEL · SPSS · SMARTPLS · EVIEWS",
-    title: "QUANTITATIVE RESEARCH PROJECTS",
-    subtitle: "Generational Cohort Path Analysis & Academic Paper Writing",
-    imageSrc: ASSETS.research[0].src,
-    imagePosition: "center top",
-  },
-  {
-    id: "ima-kpi-system",
-    caseId: "ima-kpi-system",
-    topLeftTag: "ORGANIZATION SYSTEM // 2025",
-    topRightBadge: "40 STAFF · 6 DIVISIONS",
-    kicker: "IMA SC TELKOM UNIVERSITY · QUARTERLY SCORECARD",
-    title: "BUILD KPI SYSTEM — IMA SC TELKOM",
-    subtitle: "End-to-End Performance Evaluation Dashboard Managed Every 3 Months",
-    imageSrc: ASSETS.kpi.src,
-    imagePosition: "center top",
-  },
-];
 
 export function WorksSection({ onSelectCase }: WorksSectionProps) {
   const { isMobile } = useBreakpoint();

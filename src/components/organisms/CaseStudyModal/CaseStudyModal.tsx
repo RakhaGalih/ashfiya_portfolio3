@@ -113,7 +113,7 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
                   align={textAlign}
                   style={{ textTransform: "uppercase" }}
                 >
-                  {item.issueNumber} · {item.categoryLabel}
+                  {item.categoryLabel}
                 </Text>
                 <StatusBadge variant={item.badgeVariant}>
                   {item.badgeText}
@@ -345,41 +345,41 @@ export function CaseStudyModal({ item, onClose }: CaseStudyModalProps) {
             </Container>
 
             <Grid columns={isMobile ? 1 : 2} gap={22} scrollDirection="none">
-              <VerticalLayout gap={6} align={layoutAlign}>
+              <VerticalLayout gap={6} align="flex-start">
                 <Text
                   size="overline"
                   color="primary"
                   letterSpacing="0.16em"
-                  align={textAlign}
+                  align="left"
                 >
                   CONTEXT
                 </Text>
-                <Text size="body" color="neutral_700" align={textAlign}>
+                <Text size="body" color="neutral_700" align="left">
                   {item.challenge}
                 </Text>
               </VerticalLayout>
 
-              <VerticalLayout gap={6} align={layoutAlign}>
+              <VerticalLayout gap={6} align="flex-start">
                 <Text
                   size="overline"
                   color="primary"
                   letterSpacing="0.16em"
-                  align={textAlign}
+                  align="left"
                 >
                   WHAT I DID
                 </Text>
-                <VerticalLayout gap={6} align={layoutAlign}>
+                <VerticalLayout gap={6} align="flex-start">
                   {item.process.map((step, index) => (
                     <HorizontalLayout
                       key={step}
                       gap={8}
                       align="flex-start"
-                      justify={rowJustify}
+                      justify="flex-start"
                     >
                       <Text size="caption" weight="bold" color="primary">
                         0{index + 1}.
                       </Text>
-                      <Text size="small" color="neutral_700" align={textAlign}>
+                      <Text size="small" color="neutral_700" align="left">
                         {step}
                       </Text>
                     </HorizontalLayout>
